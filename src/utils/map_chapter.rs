@@ -1,8 +1,8 @@
 use anyhow::Result;
 
-use mdbook::book::Book;
-use mdbook::book::BookItem;
-use mdbook::book::Chapter;
+use mdbook_preprocessor::book::Book;
+use mdbook_preprocessor::book::BookItem;
+use mdbook_preprocessor::book::Chapter;
 
 pub fn map_chapter<F>(book: &mut Book, func: &mut F) -> Result<()>
 where
@@ -25,7 +25,7 @@ where
         Ok(())
     }
 
-    for item in &mut book.sections {
+    for item in &mut book.items {
         _map_chapter_on(item, func)?;
     }
 

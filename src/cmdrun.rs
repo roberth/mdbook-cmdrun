@@ -12,9 +12,9 @@ use regex::Captures;
 use regex::Regex;
 use serde::Deserialize;
 
-use mdbook::book::Book;
-use mdbook::book::Chapter;
-use mdbook::preprocess::{Preprocessor, PreprocessorContext};
+use mdbook_preprocessor::book::Book;
+use mdbook_preprocessor::book::Chapter;
+use mdbook_preprocessor::{Preprocessor, PreprocessorContext};
 
 use crate::utils::map_chapter;
 
@@ -44,8 +44,8 @@ impl Preprocessor for CmdRun {
         "cmdrun"
     }
 
-    fn supports_renderer(&self, renderer: &str) -> bool {
-        renderer == "html"
+    fn supports_renderer(&self, renderer: &str) -> Result<bool> {
+        Ok(renderer == "html")
     }
 
     fn run(&self, _ctx: &PreprocessorContext, mut book: Book) -> Result<Book> {
