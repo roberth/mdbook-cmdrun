@@ -1,3 +1,4 @@
+use std::env;
 use std::fs;
 use std::process::Command;
 
@@ -6,6 +7,10 @@ fn build_test_book() {
     let output = Command::new("mdbook")
         .arg("build")
         .current_dir(fs::canonicalize("./tests/book/").unwrap())
+        .env(
+            "MDBOOK_PREPROCESSOR__CMDRUN__COMMAND",
+            env!("CARGO_BIN_EXE_mdbook-cmdrun"),
+        )
         .output()
         .unwrap();
 
@@ -23,6 +28,10 @@ fn build_test_book_with_dynamic_src() {
     let output = Command::new("mdbook")
         .arg("build")
         .current_dir(fs::canonicalize("./tests/book_dynamic_src/").unwrap())
+        .env(
+            "MDBOOK_PREPROCESSOR__CMDRUN__COMMAND",
+            env!("CARGO_BIN_EXE_mdbook-cmdrun"),
+        )
         .output()
         .unwrap();
 
