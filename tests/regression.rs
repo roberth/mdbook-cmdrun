@@ -1,6 +1,13 @@
 use cfg_if::cfg_if;
 use std::fs;
 
+/// Normalize shell error messages to be consistent across different shells.
+/// Different shells produce different error message formats. This allows tests
+/// to pass regardless of which shell is used as /bin/sh on the system.
+fn normalize_shell_errors(content: &str) -> String {
+    content.replace("sh: line 1: eco: command not found", "sh: 1: eco: not found")
+}
+
 cfg_if! {
     if #[cfg(target_family = "unix")] {
         const INPUT_FILE: &str = "input.md";
@@ -52,7 +59,11 @@ macro_rules! add_dir {
                 let actual_output_content = CmdRun::run_on_content(&input_content, &working_dir)
                     .expect("unable to execute cmdrun");
 
-                assert_eq!(output_content, actual_output_content);
+                // Normalize shell error messages for cross-shell compatibility
+                let normalized_expected = normalize_shell_errors(&output_content);
+                let normalized_actual = normalize_shell_errors(&actual_output_content);
+
+                assert_eq!(normalized_expected, normalized_actual);
             }
         }
     };
